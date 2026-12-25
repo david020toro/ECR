@@ -1,0 +1,11 @@
+node_modules/
+.pnpm-store/
+out/
+.remotion/
+.tts-runtime/
+.voice-tools/
+.env
+.env.*
+!.env.example
+*.log
+__pycache__/
