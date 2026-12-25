@@ -1,0 +1,16 @@
+import {Input, MP3, FilePathSource, FilePathTarget, EncodedPacketSink, EncodedAudioPacketSource, Mp4OutputFormat, Output} from '../node_modules/.pnpm/mediabunny@1.61.3/node_modules/mediabunny/dist/modules/src/index.js';
+const input = new Input({formats: [MP3], source: new FilePathSource('out/la-felicidad-que-siempre-estuvo-en-ti.mp3')});
+const track = await input.getPrimaryAudioTrack();
+if (!track) throw new Error('No se encontró pista de audio');
+const codec = await track.getCodec();
+if (codec !== 'mp3') throw new Error(`Codec inesperado: ${codec}`);
+const decoderConfig = await track.getDecoderConfig();
+const source = new EncodedAudioPacketSource(codec);
+const output = new Output({format: new Mp4OutputFormat(), target: new FilePathTarget('out/la-felicidad-que-siempre-estuvo-en-ti.mp4')});
+output.addAudioTrack(source, {name: 'Locución en español', languageCode: 'spa', decoderConfig: decoderConfig ?? undefined});
+await output.start();
+const sink = new EncodedPacketSink(track);
+for await (const packet of sink.packets()) await source.add(packet);
+await output.finalize();
+input.dispose();
+console.log('MP4 audio-only listo');
