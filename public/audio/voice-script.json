@@ -1,0 +1,14 @@
+{
+  "voice": "es-AR-TomasNeural",
+  "rate": "+4%",
+  "pitch": "-2Hz",
+  "tracks": {
+    "scene-01": "Estás lavando los platos, manejando o tratando de dormir… y de golpe vuelve ese error.",
+    "scene-02": "Esa decisión que hoy tomarías distinto. Y te seguís hablando como si todavía pudieras cambiarlo.",
+    "scene-03": "Reconocer un error está bien. Lo que te desgasta es convertir ese recuerdo en un castigo que repetís todos los días.",
+    "scene-04": "Una cosa es aprender de lo que hiciste. Otra muy distinta es usarlo para demostrarte que fallaste.",
+    "scene-05": "Los estoicos lo veían simple: si no podés cambiar lo que pasó, decidí qué hacés con lo que aprendiste.",
+    "scene-06a": "Así que la próxima vez, no te preguntes: ¿cómo pude hacer eso? Preguntate: ¿qué puedo hacer hoy para no repetirlo? Esa pequeña diferencia…",
+    "scene-06b": "Cambia todo."
+  }
+}
